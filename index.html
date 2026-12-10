@@ -337,12 +337,13 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
 </script>
 <style>
 body.vw>section,body.vw>header,body.vw>div.ov{display:none!important}
+body.vw .ftApp,body:not(.vw) .ftVw{display:none}
 #vista h3{font:700 18px 'Barlow Condensed',sans-serif;margin:14px 0 4px}
 .vl{margin:0;padding-left:28px;display:grid;gap:8px}.vl li{font-size:17px}.vl .amp{color:var(--mut);white-space:nowrap}.vl small{display:block;color:var(--mut);font-size:14px}
 </style>
 <footer class="band" style="background:var(--navy);color:#cfd8e3;padding-block:22px">
   <div class="wrap" style="display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center">
-    <div><b style="color:#fff;font-family:'Barlow Condensed',sans-serif;font-size:20px">KVA Academy</b> · Biblioteca Técnica Profesional<br><span style="font-size:13px">Herramienta de regalo para compradores. Tus tableros y precios quedan guardados en este dispositivo.</span></div>
+    <div><b style="color:#fff;font-family:'Barlow Condensed',sans-serif;font-size:20px">KVA Academy</b> · Biblioteca Técnica Profesional<br><span class="ftApp" style="font-size:13px">Herramienta de regalo para compradores. Tus tableros y precios quedan guardados en este dispositivo.</span><span class="ftVw" style="font-size:13px">Tablero documentado con KVA Tableros · KVA Academy</span></div>
     <div style="font-size:14px">Más manuales: <span style="color:var(--yel);font-weight:600">kva-academy.impultienda.ar</span></div>
   </div>
 </footer>
@@ -816,7 +817,7 @@ function checks(){const R=[],its=allItems(),add=(l,m)=>R.push([l,m]);
  if(!S.datos.cli)add('tip','Falta el nombre del cliente para la hoja y el QR.');
  return R}
 function renderChecks(){const R=checks(),e=R.filter(r=>r[0]==='err').length,w=R.filter(r=>r[0]==='warn').length;
- $('chkSum').innerHTML=!R.length||(!e&&!w)?'<b style="color:#2f8f4e">Todo en orden</b>':`<b style="color:${e?'var(--red)':'#b7791f'}">${e?e+' error'+(e>1?'es':''):''}${e&&w?' · ':''}${w?w+' aviso'+(w>1?'s':''):''}</b>`;
+ $('chkSum').innerHTML=!R.length||(!e&&!w)?'<b style="color:#2f8f4e">Sin observaciones</b>':`<b style="color:${e?'var(--red)':'#b7791f'}">${e?e+' error'+(e>1?'es':''):''}${e&&w?' · ':''}${w?w+' aviso'+(w>1?'s':''):''}</b>`;
  const ic={err:['⨯','var(--red)'],warn:['!','#b7791f'],tip:['i','#2f7de1']};
  $('chkL').innerHTML=R.length?R.map(([l,m])=>`<li><span class="ci" style="background:${ic[l][1]}">${ic[l][0]}</span><span>${esc(m)}</span></li>`).join(''):'<li><span class="ci" style="background:#2f8f4e">✓</span><span>No encontré problemas. El tablero cumple con lo que reviso.</span></li>';
  $('chkBadge').textContent=e?`${e} error${e>1?'es':''}`:w?`${w} aviso${w>1?'s':''}`:'Sin observaciones';$('chkBadge').style.background=e?'var(--red)':w?'#b7791f':'#2f8f4e'}
